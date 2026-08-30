@@ -14,7 +14,20 @@
 */
 
 void insercao(void){
-	printf("A operação escolhida foi \'insercao\'\n");
+  char nome[QUANTIDADE_MAXIMA_LETRAS_NOME];
+  scanf("%s", &nome);
+
+  char endereco[QUANTIDADE_MAXIMA_CARACTERES_ENDERECO];
+  scanf("%s", &endereco);
+
+  char telefone[QUANTIDADE_MAXIMA_DIGITOS_TELEFONE];
+  scanf("%s", &telefone);
+
+  char dia[2];
+  char mes[2];
+  char ano[2];
+  scanf("%s/%s/%s", &dia, &mes, &ano);
+  
 }
 
 void remocao(void){
