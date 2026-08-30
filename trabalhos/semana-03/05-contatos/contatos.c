@@ -1,10 +1,15 @@
 #include <stdio.h>
+
 #define QUANTIDADE_MAXIMA_CONTATOS 1000
+#define QUANTIDADE_MAXIMA_CARACTERES_ENDERECO 100
+#define QUANTIDADE_MAXIMA_LETRAS_NOME 50
+#define QUANTIDADE_MAXIMA_DIGITOS_TELEFONE 15
 
 /* 
  * TODO:
 	 [] definir operações (como fazer-las)
-	 [] definir como será a estrutura de dados que foi utilizar (isso vai me salvar muito tempo se acertar de primeira, então é melhor pensar bem!)
+	 [] definir como será a estrutura de dados que foi utilizar (isso vai me salvar muito tempo se acertar de primeira,
+   então é melhor pensar bem!)
 	 [] utilizar tabulação (\t)
 */
 
