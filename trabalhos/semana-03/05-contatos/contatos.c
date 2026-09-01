@@ -6,51 +6,40 @@
 #define QUANTIDADE_MAXIMA_LETRAS_NOME 50
 #define QUANTIDADE_MAXIMA_DIGITOS_TELEFONE 15
 
-/* 
- * TODO:
-	 [] definir operações (como fazer-las)
-	 [x] definir como será a estrutura de dados que foi utilizar (isso vai me salvar muito tempo se acertar de primeira,
-   então é melhor pensar bem!)
-	 [] utilizar tabulação (\t)
-   [] implementar função de impressão
-   [] ordenar o vetor listaContatos em ordem alfabética em relação aos nomes;
-   [] implementar função de busca binária dos nomes
-*/
-
 typedef struct {
-  char nome[QUANTIDADE_MAXIMA_LETRAS_NOME];
-  char endereco[QUANTIDADE_MAXIMA_CARACTERES_ENDERECO];
-  char telefone[QUANTIDADE_MAXIMA_DIGITOS_TELEFONE];
-  char aniversario[12];
+  char nome[QUANTIDADE_MAXIMA_LETRAS_NOME + 1];
+  char endereco[QUANTIDADE_MAXIMA_CARACTERES_ENDERECO + 1];
+  char telefone[QUANTIDADE_MAXIMA_DIGITOS_TELEFONE + 1];
+  char aniversario[13];
   int ativo;
 
 } Contato;
 
 
 int insercao(Contato listaContatos[], int NumeroMaximoContatos, int indiceContatoAtual, int *n){
-  int posicao = -1;
-
-  for (int i = 0; i < indiceContatoAtual; i++){
-    if (listaContatos[i].ativo == 0){
-      posicao = i;
-      break;
-    }
-  }
-
-  if (posicao == -1){
-    posicao = indiceContatoAtual;
-  }
+  int posicao = indiceContatoAtual;
 
   if (posicao >= NumeroMaximoContatos){
     return 0;
   }
 
+  // for (int i = 0; i < indiceContatoAtual; i++){
+  //   if (listaContatos[i].ativo == 0){
+  //     posicao = i;
+  //     break;
+  //   }
+  // }
+  //
+  // if (posicao == -1){
+  //   posicao = indiceContatoAtual;
+  // }
+
   Contato novoContato = {0};
 
-  scanf(" %50[^\n]", novoContato.nome);
-  scanf(" %100[^\n]", novoContato.endereco);
-  scanf(" %15[^\n]", novoContato.telefone);
-  scanf(" %12[^\n]", novoContato.aniversario);
+  scanf(" %49[^\n]", novoContato.nome);
+  scanf(" %99[^\n]", novoContato.endereco);
+  scanf(" %14[^\n]", novoContato.telefone);
+  scanf(" %11[^\n]", novoContato.aniversario);
 
   novoContato.ativo = 1;
 
@@ -61,7 +50,7 @@ int insercao(Contato listaContatos[], int NumeroMaximoContatos, int indiceContat
   printf("Contato para %s inserido.\n", novoContato.nome);
   printf("\n");
 
-  return posicao == indiceContatoAtual;
+  return 1;
   
 }
 
@@ -69,12 +58,12 @@ void remocao(Contato listaContatos[], int NumeroMaximoContatos, int indiceContat
   (void) NumeroMaximoContatos;
 
   int quantidadeRemovida = 0;
-  char nomeContatoRemovido[QUANTIDADE_MAXIMA_LETRAS_NOME];
-  scanf(" %50[^\n]", nomeContatoRemovido);
+  char nomeContatoRemovido[QUANTIDADE_MAXIMA_LETRAS_NOME + 1];
+  scanf(" %49[^\n]", nomeContatoRemovido);
   
   for (int i = 0;  i < indiceContatoAtual; i++){
     if (listaContatos[i].ativo == 1){
-      if(strstr(listaContatos[i].nome, nomeContatoRemovido) != NULL){
+      if(strcmp(listaContatos[i].nome, nomeContatoRemovido) == 0){
         listaContatos[i].ativo = 0;
         quantidadeRemovida++;
         (*n)--;
@@ -91,8 +80,8 @@ void remocao(Contato listaContatos[], int NumeroMaximoContatos, int indiceContat
 void busca(Contato listaContatos[], int NumeroMaximoContatos, int indiceContatoAtual){
   (void) NumeroMaximoContatos;
 
-  char nomeContatoBuscado[QUANTIDADE_MAXIMA_LETRAS_NOME];
-  scanf(" %50[^\n]", nomeContatoBuscado);
+  char nomeContatoBuscado[QUANTIDADE_MAXIMA_LETRAS_NOME + 1];
+  scanf(" %49[^\n]", nomeContatoBuscado);
 
   printf("Resultado da busca:\n");
   

@@ -1,8 +1,10 @@
 #include <stdio.h>
+#include <stdlib.h>
+
 /* 
   * TODO:
-    []  Pensar em como armazenar os dados de maneira eficiente -> usar no MÁXIMO 4 vetores
-      * talvez seja interessante utilizar a representação VC (vetor-de-coordenadas)
+    []  Pensar em como armazenar os dados de maneira eficiente
+      * usar no MÁXIMO 4 vetores
       * utilizar alocação dinâmica de memória
 */
 
@@ -10,10 +12,18 @@ int main(){
   int k;
 
   scanf("%d", &k);
-  for (int i = 0; i < k; i++){
+
+  int *arrayValores;
+  arrayValores = (int *) malloc(k*sizeof(int));
+  
+  int *arrayIndices;
+  arrayIndices = (int *) malloc(k*sizeof(int));
+
+  for (int a = 0; a < k; a++){
     int i, j, x;
     scanf("%d %d %d", &i, &j, &x);
-    // pensar em como armazenar os dados 
+    arrayValores[a] = x;
+    arrayIndices[a] = j;
   }
 
   int i, j;
