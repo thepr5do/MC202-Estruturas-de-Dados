@@ -28,10 +28,6 @@ typedef struct {
 
 
 int insercao(Contato listaContatos[], int NumeroMaximoContatos, int indiceContatoAtual, int *n){
-  /*
-   * Insere elementos de forma ordenada em listaNomeContatos
-  */
-
   int posicao = -1;
 
   for (int i = 0; i < indiceContatoAtual; i++){
@@ -93,9 +89,6 @@ void remocao(Contato listaContatos[], int NumeroMaximoContatos, int indiceContat
  }
 
 void busca(Contato listaContatos[], int NumeroMaximoContatos, int indiceContatoAtual){
-  /*
-    * Pensar em implementações eficientes dessa operação
-  */
   (void) NumeroMaximoContatos;
 
   char nomeContatoBuscado[QUANTIDADE_MAXIMA_LETRAS_NOME];
@@ -182,7 +175,6 @@ int main(){
 		if (operacao == 'p'){
 			impressao(listaContatos, QUANTIDADE_MAXIMA_CONTATOS, indiceContatoAtual, &n); 
 		}	
-		
 	}
 
 	return 0;
