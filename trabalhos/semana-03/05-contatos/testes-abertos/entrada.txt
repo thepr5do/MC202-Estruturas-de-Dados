@@ -3,9 +3,6 @@ Fulano
 Rua A, 1 - Centro
 11212134512
 31/11/31
-p
-b
-Fulana
 i
 Fulana
 Rua B, 2 - Centro
@@ -13,12 +10,17 @@ Rua B, 2 - Centro
 01/01/50
 p
 b
+zebra
+b
+Fulan
+b
 Fulana
 r
 Fulano
 p
 r
+Fulano
+b
 Fulana
-p
 f
 
