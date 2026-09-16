@@ -24,3 +24,10 @@ Como as duas listas estão ordenadas, o menor elemento ainda não processado sem
     - Se a cabeça de `b` é menor, esse elemento de `b` é irrelevante pro resultado -> **_não_ inclui**
     - Se são iguais, o elemento foi "cancelado" por existir em `b` -> **não inclui**
     - No resto: só importa o que sobrou em `a` (inclui tudo), o que sobrou de `b` é descartado
+
+## Algoritmo de inserção e remoção ordenada
+### Inserção ordenada
+**Ideia central**: para inserir um valor `x` numa lista já ordenada, você precisa achar o ponto exato onde tudo à esquerda é menor que `x` e tudo à direita é maior que `x` (ou igual). Uma vez achada essa "fronteira", basta inserir `x` nessa fronteira.
+
+### Remoção ordenada
+**Ideia central**: para inserir um valor `x` numa lista já ordenada, você precisa achar o ponto exato onde tudo à esquerda é menor que `x` e tudo à direita é maior que `x` (ou igual). Uma vez achada essa "fronteira", basta remover `x` nessa fronteira.
