@@ -45,6 +45,8 @@ void inserirFinal(list **lista, char *nomeInserido, int idadeInserida){
 
     atual->next = novo;
   }
+
+  (*lista)->tamanho++;
 }
 
 void inserirInicio(list **lista, char *nomeInserido, int idadeInserida){
@@ -59,6 +61,8 @@ void inserirInicio(list **lista, char *nomeInserido, int idadeInserida){
   
   novo->next = (*lista)->head; // O novo elemento irá apontar para o HEAD (nó que apenas aponta para o primeiro elemento)
   (*lista)->head = novo; // o novo elemento SE TORNA HEAD (primeiro elemento)
+
+  (*lista)->tamanho++;
 }
 
 void inserirIndices(list **lista, char *nomeInserido, int idadeInserida, int i){
@@ -82,6 +86,8 @@ void inserirIndices(list **lista, char *nomeInserido, int idadeInserida, int i){
 
   novo->next = atual->next;
   atual->next = novo;
+
+  (*lista)->tamanho++;
 }
 
 void limpa(list **lista, char *nomeRemovido){
@@ -105,6 +111,8 @@ void limpa(list **lista, char *nomeRemovido){
     free(atual);
 
   }
+
+  (*lista)->tamanho--;
 }
 
 void imprimir(list **lista){
@@ -129,6 +137,7 @@ void imprimir(list **lista){
 int main(){
   list *lista = malloc(sizeof(list));
   lista->head = NULL;
+  lista->tamanho = 0;
 
   inserirFinal(&lista, "A", 20);
 
