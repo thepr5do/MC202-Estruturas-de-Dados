@@ -154,7 +154,5 @@ int main(){
 
   imprimir(&lista);
 
-
-
   return 0;
 }
