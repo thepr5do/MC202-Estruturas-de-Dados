@@ -1,7 +1,7 @@
 # PROGRAMA
 
 Tópicos a serem estudados (preferencialmente nesta ordem):
-[x] Algoritmos recursivos de ordenação (Merge Sort e Quicksort)
+[] Algoritmos recursivos de ordenação (Merge Sort e Quicksort) -> **17/09/2026**
 [x] Estruturas ligadas: nó, apontador, variável apontadora, alocação dinâmica de memória
 [x] Listas ligadas: operações básicas (busca, inserção e remoção)
 [x] Exemplos de algoritmos para listas ligadas (inversão, cópia e concatenação)
