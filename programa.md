@@ -1,0 +1,27 @@
+# PROGRAMA
+
+Tópicos a serem estudados (preferencialmente nesta ordem):
+[x] Algoritmos recursivos de ordenação (Merge Sort e Quicksort)
+[x] Estruturas ligadas: nó, apontador, variável apontadora, alocação dinâmica de memória
+[x] Listas ligadas: operações básicas (busca, inserção e remoção)
+[x] Exemplos de algoritmos para listas ligadas (inversão, cópia e concatenação)
+[x] Comparação de listas ligadas com vetores
+[x] Listas circulares, duplamente ligadas, com nó cabeça
+[x] Algoritmos de ordenação em listas ligadas (Selection Sort, Insertion Sort e Bubble Sort)
+[x] Intercalação de listas ligadas (merge) e aplicações (Merge Sort) -> **trabalho 08-conjuntos**
+[] Pilhas, filas e aplicações -> **17/09/2026**
+[]– Fila de prioridade (heap) e Heapsort
+[]– Árvores binárias: representação e percurso (recursivo e não recursivo)
+[]– Árvores de busca (busca, inserção e remoção)
+[]– Árvores binárias de busca balanceadas (AVL, Rubro-Negra ou Auto-Ajustáveis)
+[]– Árvores gerais: definição, representação por listas ligadas e percursos
+[]– Árvores B e generalizações
+[]– Introdução ao espalhamento (hashing): conceito, implementação com listas ligadas
+[]– Grafos: conceitos básicos, representação por matrizes e listas ligadas
+[]– Percurso de grafos em largura e profundidade
+
+## Tópicos adicionais
+[x] Matrizes esparsas -> **trabalho 06-csr**
+[] Listas generalizadas
+[] Listas invertidas
+[] Implementação de estruturas de dados em disco
