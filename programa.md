@@ -2,10 +2,10 @@
 
 Tópicos a serem estudados (preferencialmente nesta ordem):
 - [ ] Algoritmos recursivos de ordenação (Merge Sort e Quicksort) => **17/09/2026**
-- [x] Estruturas ligadas: nó, apontador, variável apontadora, alocação dinâmica de memória
-- [x] Listas ligadas: operações básicas (busca, inserção e remoção)
+- [x] Estruturas ligadas: nó, apontador, variável apontadora, alocação dinâmica de memória => **três primeiras semanas**
+- [x] Listas ligadas: operações básicas (busca, inserção e remoção) => **15/09/2026** e **10/09/2026**
 - [x] Exemplos de algoritmos para listas ligadas (inversão, cópia e concatenação)
-- [x] Comparação de listas ligadas com vetores
+- [x] Comparação de listas ligadas com vetores => **exercício 38 da lista**
 - [x] Listas circulares, duplamente ligadas, com nó cabeça
 - [x] Algoritmos de ordenação em listas ligadas (Selection Sort, Insertion Sort e Bubble Sort)
 - [x] Intercalação de listas ligadas (merge) e aplicações (Merge Sort) => **trabalho 08-conjuntos**
