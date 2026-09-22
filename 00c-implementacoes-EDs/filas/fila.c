@@ -3,35 +3,33 @@
 
 typedef struct node {
   int elemento;
-  struct node *prox;
-
+  struct node * prox;
 } node;
 
-typedef struct stack {
-  node *last;
+typedef struct queue {
+  node *first; // Nó mais antigo
+  node *last; // Nó mais novo
 
-} stack;
+} queue;
 
-void push(stack *pilha, int valor){
+void push(queue *pilha, int valor){
   node *novo = (node *) malloc(sizeof(node));
   novo->prox = NULL;
   novo->elemento = valor;
 
-  if (pilha->last == NULL){
-    pilha.last = novo;
+  if (pilha->last == NULL && pilha->first == NULL){
+    pilha->last = novo;
+    pilha->first = novo;
   }
   else {
-    pilha->last->prox = novo;
     pilha->last = novo;
   }
 }
 
-
-int pop(*stack pilha);
-
 int main(){
-  stack pilha;
+  queue pilha;
   pilha.last = NULL;
+  pilha.first = NULL;
 
   return 0;
 }

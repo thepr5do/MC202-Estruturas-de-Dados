@@ -1,7 +1,7 @@
 # PROGRAMA DA DISCIPLINA
 
 Tópicos a serem estudados (preferencialmente nesta ordem):
-- [ ] Algoritmos recursivos de ordenação (Merge Sort e Quicksort) => **17/09/2026**
+- [x] Algoritmos recursivos de ordenação (Merge Sort e Quicksort) => **17/09/2026**
 - [x] Estruturas ligadas: nó, apontador, variável apontadora, alocação dinâmica de memória => **três primeiras semanas**
 - [x] Listas ligadas: operações básicas (busca, inserção e remoção) => **15/09/2026** e **10/09/2026**
 - [x] Exemplos de algoritmos para listas ligadas (inversão, cópia e concatenação)
@@ -9,9 +9,9 @@ Tópicos a serem estudados (preferencialmente nesta ordem):
 - [x] Listas circulares, duplamente ligadas, com nó cabeça
 - [x] Algoritmos de ordenação em listas ligadas (Selection Sort, Insertion Sort e Bubble Sort)
 - [x] Intercalação de listas ligadas (merge) e aplicações (Merge Sort) => **trabalho 08-conjuntos**
-- [ ] Pilhas, filas e aplicações => **17/09/2026**
+- [x] Pilhas, filas e aplicações => **17/09/2026**
 - [ ] Fila de prioridade (heap) e Heapsort
-- [ ] Árvores binárias: representação e percurso (recursivo e não recursivo)
+- [ ] Árvores binárias: representação e percurso (recursivo e não recursivo) => 22/09/2026
 - [ ] Árvores de busca (busca, inserção e remoção)
 - [ ] Árvores binárias de busca balanceadas (AVL, Rubro-Negra ou Auto-Ajustáveis)
 - [ ] Árvores gerais: definição, representação por listas ligadas e percursos
