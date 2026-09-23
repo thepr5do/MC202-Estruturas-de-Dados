@@ -12,24 +12,24 @@ typedef struct queue {
 
 } queue;
 
-void push(queue *pilha, int valor){
+void push(queue *fila, int valor){
   node *novo = (node *) malloc(sizeof(node));
   novo->prox = NULL;
   novo->elemento = valor;
 
-  if (pilha->last == NULL && pilha->first == NULL){
-    pilha->last = novo;
-    pilha->first = novo;
+  if (fila->last == NULL && fila->first == NULL){
+    fila->last = novo;
+    fila->first = novo;
   }
   else {
-    pilha->last = novo;
+    fila->last = novo;
   }
 }
 
 int main(){
-  queue pilha;
-  pilha.last = NULL;
-  pilha.first = NULL;
+  queue fila;
+  fila.last = NULL;
+  fila.first = NULL;
 
   return 0;
 }
