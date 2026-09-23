@@ -54,7 +54,6 @@ int peek(stack *pilha){
   return 0;
 }
 
-
 int main(){
   stack pilha;
   pilha.last = NULL;

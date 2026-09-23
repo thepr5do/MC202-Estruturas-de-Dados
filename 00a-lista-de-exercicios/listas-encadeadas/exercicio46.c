@@ -12,9 +12,13 @@ typedef struct node {
 
 
 int transformaListaZuada(node *head){
-  node atual = head;
-  while (atual->prox != NULL){
-    atual = atual->next;
+  node ponteiroLento = head;
+  node ponteiroRapido = head;
+  while(ponteiroLento != NULL){
+
+    ponteiroLento = ponteiroLento->next;
+    ponteiroRapido = ponteiroRapido->next;
+    ponteiroRapido = ponteiroRapido->next;
   }
 }
 
