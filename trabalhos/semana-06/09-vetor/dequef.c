@@ -61,7 +61,6 @@ long df_size(dequef* D) {
 }
 
 
-
 /**
    Add x to the end of D.
 
@@ -73,21 +72,36 @@ long df_size(dequef* D) {
 **/
 int df_push(dequef* D, float x) {
   // TODO: Fazer redimensionamento do vetor
-  long cap = D->cap;
-  long size = D->size;
-  long first = D->first;
-  double factor = D->factor;
 
-  long i = (size + first) % cap;
-  if (i == first && size > 0){
-    // Array está cheio
+  long i = (D->size + D->first) % D->cap;
+  if (D->size == D->cap){
+    // Array está cheio => fazer redimensionamento do vetor
+    newCap = D->cap * D->factor
+
+    float *newData = (float *) malloc((cap*factor)*sizeof(float));
+
+    if (newData == NULL){
+      return 0;
+    }
+
     D->cap = cap*factor;
     cap = D->cap;
-  }
-  else {
 
+    long iPhysical;
+    for (long i = 0; i < D->size; i++){
+      iPhysical = (i + D->first)% D->cap;
+      printf("D->data[%ld] = %f\n", iPhysical, D->data[iPhysical]);
+      newData[iPhysical] = D->data[iPhysical];
+
+    }
+
+    D->data = newData;
+    long i = (size + first) % cap;
+    free()
   }
-  
+
+  D->data[i] = x;
+  D->size++;
 }
 
 
@@ -164,6 +178,7 @@ void df_set(dequef* D, long i, float x) { // set
 **/
 void df_print(dequef* D) { // print
   printf("deque (%ld):", D->size);
+
   if (D->size > 0){
     long iPhysical;
     for (long i = 0; i < D->size; i++){
@@ -171,5 +186,6 @@ void df_print(dequef* D) { // print
       printf(" %.1f", D->data[iPhysical]);
     }
   }
+
   printf("\n");
 }
