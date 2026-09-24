@@ -11,7 +11,7 @@ Tópicos a serem estudados (preferencialmente nesta ordem):
 - [x] Intercalação de listas ligadas (merge) e aplicações (Merge Sort) => **trabalho 08-conjuntos**
 - [x] Pilhas, filas e aplicações => **17/09/2026**
 - [ ] Fila de prioridade (heap) e Heapsort
-- [ ] Árvores binárias: representação e percurso (recursivo e não recursivo) => 22/09/2026
+- [ ] Árvores binárias: representação e percurso (recursivo e não recursivo) => **22/09/2026** e **24/09/2026** 
 - [ ] Árvores de busca (busca, inserção e remoção)
 - [ ] Árvores binárias de busca balanceadas (AVL, Rubro-Negra ou Auto-Ajustáveis)
 - [ ] Árvores gerais: definição, representação por listas ligadas e percursos

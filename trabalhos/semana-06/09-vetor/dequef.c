@@ -15,23 +15,49 @@
    On success it returns the address of a new dequef.
    On failure it returns NULL.
 **/
-dequef* df_alloc(long capacity, double factor) {
+dequef* df_alloc(long capacity, double factor) { // create
+  dequef *deque = malloc(sizeof(dequef));
+
+  if (deque == NULL){
+    return NULL;
+  }
+
+  deque->cap = capacity;
+  deque->mincap = capacity;
+  deque->size = 0;
+
+  deque->factor = factor;
+
+  deque->data = malloc(capacity*sizeof(float));
+
+  if (deque->data == NULL){
+    free(deque);
+    return NULL;
+  }
+
+  deque->first = 0;
+
+  return deque;
 }
-
-
 
 /**
   Release a dequef and its data.
 **/
 void df_free(dequef* D) {
+  if (D == NULL){
+    return;
+  }
+  else {
+    free(D->data);
+    free(D);
+  }
 }
-
-
 
 /**
    The size of the deque.
 **/
 long df_size(dequef* D) {
+  return D->size;
 }
 
 
@@ -46,6 +72,22 @@ long df_size(dequef* D) {
    If attempting to resize the array fails then it returns 0 and D remains unchanged.
 **/
 int df_push(dequef* D, float x) {
+  // TODO: Fazer redimensionamento do vetor
+  long cap = D->cap;
+  long size = D->size;
+  long first = D->first;
+  double factor = D->factor;
+
+  long i = (size + first) % cap;
+  if (i == first && size > 0){
+    // Array está cheio
+    D->cap = cap*factor;
+    cap = D->cap;
+  }
+  else {
+
+  }
+  
 }
 
 
@@ -102,7 +144,7 @@ float df_eject(dequef* D) {
 
    If i is not in [0,|D|-1]] what happens then?
 **/
-float df_get(dequef* D, long i) {
+float df_get(dequef* D, long i) { // get
 }
 
 
@@ -112,7 +154,7 @@ float df_get(dequef* D, long i) {
 
    If i is not in [0,|D|-1]] what happens then?
 **/
-void df_set(dequef* D, long i, float x) {
+void df_set(dequef* D, long i, float x) { // set
 }
 
 
@@ -120,5 +162,12 @@ void df_set(dequef* D, long i, float x) {
 /**
    Print the elements of D in a single line.
 **/
-void df_print(dequef* D) {
+void df_print(dequef* D) { // print
+  printf("deque (%ld):", D->cap);
+
+  for (long i = 0; i < D->size;i++){
+    iPhys = (i + D->first)% D->cap;
+    printf(" %f", D->data[iPhys]);
+
+  }
 }
