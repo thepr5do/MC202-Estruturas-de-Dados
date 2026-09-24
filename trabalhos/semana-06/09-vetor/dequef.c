@@ -163,11 +163,13 @@ void df_set(dequef* D, long i, float x) { // set
    Print the elements of D in a single line.
 **/
 void df_print(dequef* D) { // print
-  printf("deque (%ld):", D->cap);
-
-  for (long i = 0; i < D->size;i++){
-    iPhys = (i + D->first)% D->cap;
-    printf(" %f", D->data[iPhys]);
-
+  printf("deque (%ld):", D->size);
+  if (D->size > 0){
+    long iPhysical;
+    for (long i = 0; i < D->size; i++){
+      iPhysical = (i + D->first)% D->cap;
+      printf(" %.1f", D->data[iPhysical]);
+    }
   }
+  printf("\n");
 }
