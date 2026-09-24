@@ -71,37 +71,37 @@ long df_size(dequef* D) {
    If attempting to resize the array fails then it returns 0 and D remains unchanged.
 **/
 int df_push(dequef* D, float x) {
-  // TODO: Fazer redimensionamento do vetor
-
-  long i = (D->size + D->first) % D->cap;
+  long i;
   if (D->size == D->cap){
     // Array está cheio => fazer redimensionamento do vetor
-    newCap = D->cap * D->factor
+    long newCap = D->cap * D->factor;
+    if (newCap <= D->cap){
+      newCap = D->cap + 1;
+    }
 
-    float *newData = (float *) malloc((cap*factor)*sizeof(float));
+    float *newData = (float *) malloc(newCap*sizeof(float));
 
     if (newData == NULL){
       return 0;
     }
 
-    D->cap = cap*factor;
-    cap = D->cap;
-
-    long iPhysical;
-    for (long i = 0; i < D->size; i++){
-      iPhysical = (i + D->first)% D->cap;
-      printf("D->data[%ld] = %f\n", iPhysical, D->data[iPhysical]);
-      newData[iPhysical] = D->data[iPhysical];
-
+    for (long k = 0; k < D->size; k++){
+      i = (k + D->first)% D->cap;
+      newData[k] = D->data[i];
     }
 
+    free(D->data);
+
     D->data = newData;
-    long i = (size + first) % cap;
-    free()
+    D->first = 0;
+    D->cap = newCap;
   }
 
+  i = (D->size + D->first) % D->cap;
   D->data[i] = x;
   D->size++;
+
+  return 1;
 }
 
 
