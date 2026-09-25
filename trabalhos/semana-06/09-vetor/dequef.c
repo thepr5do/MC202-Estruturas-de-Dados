@@ -60,6 +60,44 @@ long df_size(dequef* D) {
   return D->size;
 }
 
+static int redimensionaDeque(dequef *D, int aumenta){
+  long newCap;
+
+  if (aumenta){
+    newCap = D->cap * D->factor;
+
+    if (newCap <= D->cap){
+      newCap = D->cap + 1;
+    }
+  }
+  else {
+    newCap = D->cap / D->factor;
+
+    if (newCap >= D->cap){
+      newCap = D->cap - 1;
+    }
+  }
+
+  float *newData = (float *) malloc(newCap*sizeof(float));
+
+  if (newData == NULL){
+    return 0;
+  }
+
+  long i;
+  for (long k = 0; k < D->size; k++){
+    i = (k + D->first)% D->cap;
+    newData[k] = D->data[i];
+  }
+
+  free(D->data);
+
+  D->data = newData;
+  D->first = 0;
+  D->cap = newCap;
+
+  return 1;
+}
 
 /**
    Add x to the end of D.
@@ -71,39 +109,20 @@ long df_size(dequef* D) {
    If attempting to resize the array fails then it returns 0 and D remains unchanged.
 **/
 int df_push(dequef* D, float x) {
-  long i;
-  if (D->size == D->cap){
-    // Array está cheio => fazer redimensionamento do vetor
-    long newCap = D->cap * D->factor;
-    if (newCap <= D->cap){
-      newCap = D->cap + 1;
-    }
-
-    float *newData = (float *) malloc(newCap*sizeof(float));
-
-    if (newData == NULL){
+  if (D->size == D->cap){ // Array está cheio
+    int sucesso = redimensionaDeque(D, 1);
+    if(!sucesso){
       return 0;
     }
-
-    for (long k = 0; k < D->size; k++){
-      i = (k + D->first)% D->cap;
-      newData[k] = D->data[i];
-    }
-
-    free(D->data);
-
-    D->data = newData;
-    D->first = 0;
-    D->cap = newCap;
   }
 
+  long i;
   i = (D->size + D->first) % D->cap;
   D->data[i] = x;
   D->size++;
 
   return 1;
 }
-
 
 
 /**
@@ -132,9 +151,20 @@ float df_pop(dequef* D) {
    If attempting to resize the array fails then it returns 0 and D remains unchanged.
 **/
 int df_inject(dequef* D, float x) {
+  if (D->size == D->cap){ // Array está cheio
+    int sucesso = redimensionaDeque(D, 1);
+    if(!sucesso){
+      return 0;
+    }
+  }
+
+  long newFirst = (D->first - 1 + D->cap) % D->cap;
+
+  D->data[newFirst] = x;
+  D->size++;
+  D->first = newFirst;
+  return 1;
 }
-
-
 
 /**
    Remove a float from the beginning of D and return it.
@@ -180,10 +210,10 @@ void df_print(dequef* D) { // print
   printf("deque (%ld):", D->size);
 
   if (D->size > 0){
-    long iPhysical;
-    for (long i = 0; i < D->size; i++){
-      iPhysical = (i + D->first)% D->cap;
-      printf(" %.1f", D->data[iPhysical]);
+    long i;
+    for (long k = 0; k < D->size; k++){
+      i = (k + D->first)% D->cap;
+      printf(" %.1f", D->data[i]);
     }
   }
 
