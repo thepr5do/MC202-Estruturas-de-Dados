@@ -2,6 +2,7 @@
 #include <errno.h>
 #include <stdio.h>
 #include <string.h>
+#include <math.h>
 
 #include "dequef.h"
 
@@ -73,8 +74,8 @@ static int redimensionaDeque(dequef *D, int aumenta){
   else {
     newCap = D->cap / D->factor;
 
-    if (newCap >= D->cap){
-      newCap = D->cap - 1;
+    if (newCap < D->mincap){
+      newCap = D->mincap;
     }
   }
 
@@ -137,9 +138,24 @@ int df_push(dequef* D, float x) {
    What happens if D is empty before the call?
 **/
 float df_pop(dequef* D) {
+  double quadrado = pow(D->factor, 2);
+  if (D->size == (D->cap/quadrado)){ // Array precisa diminuir
+    int sucesso = redimensionaDeque(D, 0);
+    if(!sucesso){
+      return 0;
+    }
+  }
+
+  long i;
+  i = (D->size - 1 + D->first) % D->cap; // Último elemento
+
+  float valorRetornado = D->data[i];
+
+  D->size--;
+
+  return valorRetornado;
+
 }
-
-
 
 /**
    Add x to the beginning of D.
