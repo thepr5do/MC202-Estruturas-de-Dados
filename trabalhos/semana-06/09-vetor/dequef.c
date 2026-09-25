@@ -154,7 +154,6 @@ float df_pop(dequef* D) {
   D->size--;
 
   return valorRetornado;
-
 }
 
 /**
@@ -195,6 +194,23 @@ int df_inject(dequef* D, float x) {
    What happens if D is empty before the call?
 **/
 float df_eject(dequef* D) {
+  double quadrado = pow(D->factor, 2);
+  if (D->size == (D->cap/quadrado)){ // Array precisa diminuir
+    int sucesso = redimensionaDeque(D, 0);
+    if(!sucesso){
+      return 0;
+    }
+  }
+
+  long newFirst = (D->first + 1 + D->cap) % D->cap; // Primeiro Elemento
+
+  float valorRetornado = D->data[D->first];
+
+  D->first = newFirst;
+
+  D->size--;
+
+  return valorRetornado;
 }
 
 
