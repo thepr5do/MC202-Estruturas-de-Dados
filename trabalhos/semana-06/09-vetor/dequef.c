@@ -138,8 +138,13 @@ int df_push(dequef* D, float x) {
    What happens if D is empty before the call?
 **/
 float df_pop(dequef* D) {
-  double quadrado = pow(D->factor, 2);
-  if (D->size == (D->cap/quadrado)){ // Array precisa diminuir
+  // Caso D seja vazio, retorna-se 0.0
+  if (D->size == 0){
+    return 0.0;
+  }
+
+  double factorSquared = pow(D->factor, 2);
+  if (D->size == (D->cap/factorSquared)){ // Array precisa diminuir
     int sucesso = redimensionaDeque(D, 0);
     if(!sucesso){
       return 0;
@@ -194,8 +199,13 @@ int df_inject(dequef* D, float x) {
    What happens if D is empty before the call?
 **/
 float df_eject(dequef* D) {
-  double quadrado = pow(D->factor, 2);
-  if (D->size == (D->cap/quadrado)){ // Array precisa diminuir
+  // Caso D seja vazio, retorna-se 0.0
+  if (D->size == 0){
+    return 0.0;
+  }
+
+  double factorSquared = pow(D->factor, 2);
+  if (D->size == (D->cap/factorSquared)){ // Array precisa diminuir
     int sucesso = redimensionaDeque(D, 0);
     if(!sucesso){
       return 0;
@@ -221,6 +231,9 @@ float df_eject(dequef* D) {
    If i is not in [0,|D|-1]] what happens then?
 **/
 float df_get(dequef* D, long i) { // get
+  long iPhysical = (i + D->first) % D->cap;
+
+  return D->data[iPhysical];
 }
 
 
@@ -231,6 +244,9 @@ float df_get(dequef* D, long i) { // get
    If i is not in [0,|D|-1]] what happens then?
 **/
 void df_set(dequef* D, long i, float x) { // set
+  long iPhysical = (i + D->first) % D->cap;
+
+  D->data[iPhysical] = x;
 }
 
 
@@ -239,13 +255,13 @@ void df_set(dequef* D, long i, float x) { // set
    Print the elements of D in a single line.
 **/
 void df_print(dequef* D) { // print
-  printf("deque (%ld):", D->size);
+  printf("deque (%ld): ", D->size);
 
   if (D->size > 0){
     long i;
     for (long k = 0; k < D->size; k++){
       i = (k + D->first)% D->cap;
-      printf(" %.1f", D->data[i]);
+      printf("%.1f ", D->data[i]);
     }
   }
 
