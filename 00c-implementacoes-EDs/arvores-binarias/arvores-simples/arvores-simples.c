@@ -49,6 +49,7 @@ void printPostOrder(treeNode *x){
   }
 }
 
+
 void freeTree(treeNode * node){
   if (node != NULL){
     freeTree(node->left);
@@ -83,7 +84,6 @@ int searchInTree(treeNode * node, int x){
  
   if (node == NULL) return 0;
   if (node->dado == x) return 1;
-  printf("node->dado = %d\n", node->dado);
 
   int achouEsquerda = searchInTree(node->left, x);
   if (achouEsquerda) return 1;
@@ -91,7 +91,45 @@ int searchInTree(treeNode * node, int x){
   int achouDireita = searchInTree(node->right, x);
   if (achouDireita) return 1;
 
+  return achouEsquerda || achouDireita;
+
 }
+
+void printBreadthFirst(treeNode * node){
+  if (node == NULL) return;
+
+  int n = countTree(node);
+
+  treeNode ** fila = (treeNode **) malloc(n*sizeof(treeNode*));
+
+  if (fila == NULL){
+    printf("Falha na alocação de memória!\n");
+    return;
+  }
+
+  int inicio = 0;
+  int fim = 0;
+  fila[fim] = node;
+  fim++;
+
+  while (inicio < fim){
+    treeNode * currentNode = fila[inicio];
+    inicio++;
+    printf("%d ", currentNode->dado);
+
+    if (currentNode->left != NULL){
+      fila[fim] = currentNode->left;
+      fim++;
+    }
+    if (currentNode->right != NULL){
+      fila[fim] = currentNode->right;
+      fim++;
+    }
+  }
+
+  free(fila);
+}
+
 
 int main(){
   treeNode * raiz = createTreeNode(1);
@@ -120,14 +158,17 @@ int main(){
   printf("----- IMPRIMINDO EM PRE-ORDER -----\n");
   printPreOrder(raiz);
   printf("\n");
+  printf("-----\n");
 
   printf("----- IMPRIMINDO EM IN-ORDER -----\n");
   printInOrder(raiz);
   printf("\n");
+  printf("-----\n");
 
   printf("----- IMPRIMINDO EM POST-ORDER -----\n");
   printPostOrder(raiz);
   printf("\n");
+  printf("-----\n");
 
 
   int contagem = countTree(raiz);
@@ -136,13 +177,18 @@ int main(){
   int altura = treeHeight(raiz);
   printf("A altura da árvore é %d\n", altura);
 
-  int x = 2;
+  int x = 67;
   if (searchInTree(raiz, x)){
     printf("O elemento x=%d está dentro da árvore\n", x);
   }
   else {
     printf("O elemento x=%d NÃO está dentro da árvore\n", x);
   }
+
+  printf("----- IMPRIMINDO EM LEVEL-ORDER -----\n");
+  printBreadthFirst(raiz);
+  printf("\n");
+  printf("-----\n");
 
   freeTree(raiz);
   return 0;
