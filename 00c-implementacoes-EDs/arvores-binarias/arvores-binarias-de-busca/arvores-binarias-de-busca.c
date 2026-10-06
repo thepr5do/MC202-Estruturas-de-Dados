@@ -7,7 +7,7 @@ typedef struct treeNode {
   struct treeNode *right;
 }treeNode;
 
-static int max(int a, int b){
+static int _max(int a, int b){
   return (a > b) ? a : b;
 }
 
@@ -23,6 +23,58 @@ treeNode* createTreeNode(int x){
   Node->dado = x;
 
   return Node;
+}
+
+treeNode* insert(treeNode *node, int x){
+  if (node == NULL){
+    treeNode * newNode = createTreeNode(x);
+    return newNode;
+  }
+  if (x < node->dado){
+    node->left = insert(node->left, x);
+  }
+  else if (x > node->dado) {
+    node->right = insert(node->right, x);
+  }
+
+  return node;
+}
+
+treeNode* remove(treeNode *node, int x){
+  if (node == NULL) return NULL;
+
+  if (x < node->dado){
+    node->left = remove(node->left, x);
+    return node;
+  }
+  else if (x > node->dado) {
+    node->right = remove(node->right, x);
+    return node;
+  }
+  else { 
+    /*
+     * Fazer o três casos:
+      * CASO 1: o nó é uma folha (sem filhos)
+      * CASO 2: o nó tem um único filho
+      * CASO 3: o nó tem dois filhos
+     * */
+  }
+
+}
+treeNode * min(treeNode * node){
+  if (node == NULL) return NULL;
+
+  while (node->left != NULL) node = node->left;
+
+  return node;
+}
+
+treeNode * max(treeNode *node){
+  if (node == NULL) return NULL;
+
+  while (node->right != NULL) node = node->right;
+
+  return node;
 }
 
 void printPreOrder(treeNode *x){
@@ -74,75 +126,85 @@ int treeHeight(treeNode * node){
   int alturaEsquerda = treeHeight(node->left);
   int alturaDireita = treeHeight(node->right);
 
-  return max(alturaEsquerda, alturaDireita) + 1;
+  return _max(alturaEsquerda, alturaDireita) + 1;
 }
 
-int searchInTree(treeNode * node, int x){
+int searchInTree(treeNode * node, int x){ // => MUDA EM RELAÇÃO A ÁRVORE BINÁRIA SIMPLES
   // Retorna-se 0 caso o elemento x não esteja dentro da árvore
   // Caso contrário, retorna-se 1 se o elemento estiver dentro da árvore
- 
   if (node == NULL) return 0;
-  if (node->dado == x) return 1;
-  printf("node->dado = %d\n", node->dado);
+ 
+  if (x < node->dado){ // Vai para a esquerda
+    int achouEsquerda = searchInTree(node->left, x);
+    if (achouEsquerda) return 1;
+  }
+  else if (x > node->dado){ // Vai para a direita
+    int achouDireita = searchInTree(node->right, x);
+    if (achouDireita) return 1;
+  } 
+  else {
+    return 1;
+  }
 
-  int achouEsquerda = searchInTree(node->left, x);
-  if (achouEsquerda) return 1;
-
-  int achouDireita = searchInTree(node->right, x);
-  if (achouDireita) return 1;
-
+  return 0; // Se chegou até aqui, a função não achou o valor x
 }
 
+void printBreadthFirst(treeNode * node){
+  if (node == NULL) return;
+
+  int n = countTree(node);
+
+  treeNode ** fila = (treeNode **) malloc(n*sizeof(treeNode*));
+
+  if (fila == NULL){
+    printf("Falha na alocação de memória!\n");
+    return;
+  }
+
+  int inicio = 0;
+  int fim = 0;
+  fila[fim] = node;
+  fim++;
+
+  while (inicio < fim){
+    treeNode * currentNode = fila[inicio];
+    inicio++;
+    printf("%d ", currentNode->dado);
+
+    if (currentNode->left != NULL){
+      fila[fim] = currentNode->left;
+      fim++;
+    }
+    if (currentNode->right != NULL){
+      fila[fim] = currentNode->right;
+      fim++;
+    }
+  }
+
+  free(fila);
+}
+
+
 int main(){
-  treeNode * raiz = createTreeNode(1);
-  if (raiz == NULL){
-    return 1;
-  }
-  raiz->left = createTreeNode(2);
-  if (raiz->left == NULL){
-    freeTree(raiz);
-    return 1;
-  }
+  treeNode * raiz;
+  raiz = NULL;
+  raiz = insert(raiz, 50);
+  raiz = insert(raiz, 30);
+  raiz = insert(raiz, 70);
+  raiz = insert(raiz, 20);
+  raiz = insert(raiz, 40);
+  raiz = insert(raiz, 60);
+  raiz = insert(raiz, 80);
 
-  raiz->right = createTreeNode(3);
-  if (raiz->right == NULL){
-    freeTree(raiz);
-    return 1;
-  }
-
-  (raiz->left)->left = createTreeNode(4);
-  if ((raiz->left)->left == NULL){
-    freeTree(raiz);
-    return 1;
-
-  }
-
-  printf("----- IMPRIMINDO EM PRE-ORDER -----\n");
-  printPreOrder(raiz);
+  printBreadthFirst(raiz);
   printf("\n");
 
-  printf("----- IMPRIMINDO EM IN-ORDER -----\n");
   printInOrder(raiz);
   printf("\n");
 
-  printf("----- IMPRIMINDO EM POST-ORDER -----\n");
-  printPostOrder(raiz);
-  printf("\n");
+  printf("O maior valor da árvore é %d\n", max(raiz)->dado);
+  printf("O menor valor da árvore é %d\n", min(raiz)->dado);
 
-
-  int contagem = countTree(raiz);
-  printf("A árvore possui %d nós\n", contagem);
-
-  int altura = treeHeight(raiz);
-  printf("A altura da árvore é %d\n", altura);
-
-  int x = 2;
-  if (searchInTree(raiz, x)){
-    printf("O elemento x=%d está dentro da árvore\n", x);
-  }
-  else {
-    printf("O elemento x=%d NÃO está dentro da árvore\n", x);
-  }
 
   freeTree(raiz);
   return 0;
