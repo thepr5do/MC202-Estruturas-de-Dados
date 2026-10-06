@@ -40,27 +40,27 @@ treeNode* insert(treeNode *node, int x){
   return node;
 }
 
-treeNode* remove(treeNode *node, int x){
-  if (node == NULL) return NULL;
-
-  if (x < node->dado){
-    node->left = remove(node->left, x);
-    return node;
-  }
-  else if (x > node->dado) {
-    node->right = remove(node->right, x);
-    return node;
-  }
-  else { 
-    /*
-     * Fazer o três casos:
-      * CASO 1: o nó é uma folha (sem filhos)
-      * CASO 2: o nó tem um único filho
-      * CASO 3: o nó tem dois filhos
-     * */
-  }
-
-}
+// treeNode* remove(treeNode *node, int x){
+//   if (node == NULL) return NULL;
+//
+//   if (x < node->dado){
+//     node->left = remove(node->left, x);
+//     return node;
+//   }
+//   else if (x > node->dado) {
+//     node->right = remove(node->right, x);
+//     return node;
+//   }
+//   else { 
+//     /*
+//      * Fazer o três casos:
+//       * CASO 1: o nó é uma folha (sem filhos)
+//       * CASO 2: o nó tem um único filho
+//       * CASO 3: o nó tem dois filhos
+//      * */
+//   }
+//
+// }
 treeNode * min(treeNode * node){
   if (node == NULL) return NULL;
 
@@ -149,6 +149,17 @@ int searchInTree(treeNode * node, int x){ // => MUDA EM RELAÇÃO A ÁRVORE BIN�
   return 0; // Se chegou até aqui, a função não achou o valor x
 }
 
+treeNode * searchInTreeAndReturn(treeNode * node, int x){
+  if (node == NULL || node->dado == x) return node;
+
+  if (x < node->dado){
+    return searchInTreeAndReturn(node->left, x);
+  }
+  else {
+    return searchInTreeAndReturn(node->right, x);
+  }
+}
+
 void printBreadthFirst(treeNode * node){
   if (node == NULL) return;
 
@@ -204,6 +215,16 @@ int main(){
 
   printf("O maior valor da árvore é %d\n", max(raiz)->dado);
   printf("O menor valor da árvore é %d\n", min(raiz)->dado);
+
+  treeNode * resultado = searchInTreeAndReturn(raiz, 11);
+  if (resultado == NULL){
+    printf("Nenhum resultado encontrado!\n");
+  }
+  else {
+    printf("O resultado encontrado foi %d\n", resultado->dado);
+  }
+
+
 
 
   freeTree(raiz);
