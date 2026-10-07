@@ -11,6 +11,15 @@ static int _max(int a, int b){
   return (a > b) ? a : b;
 }
 
+static treeNode * _maiorEsquerda(treeNode ** node){
+  treeNode *aux = *node;
+  while (aux->right != NULL){
+    aux = aux->right;
+  }
+
+  return aux;
+}
+
 treeNode* createTreeNode(int x){
   treeNode* Node = (treeNode*) malloc(sizeof(treeNode));
   if (Node == NULL){
@@ -25,42 +34,51 @@ treeNode* createTreeNode(int x){
   return Node;
 }
 
-treeNode* insert(treeNode *node, int x){
+treeNode* insertNode(treeNode *node, int x){
   if (node == NULL){
     treeNode * newNode = createTreeNode(x);
     return newNode;
   }
   if (x < node->dado){
-    node->left = insert(node->left, x);
+    node->left = insertNode(node->left, x);
   }
   else if (x > node->dado) {
-    node->right = insert(node->right, x);
+    node->right = insertNode(node->right, x);
   }
 
   return node;
 }
 
-// treeNode* remove(treeNode *node, int x){
-//   if (node == NULL) return NULL;
-//
-//   if (x < node->dado){
-//     node->left = remove(node->left, x);
-//     return node;
-//   }
-//   else if (x > node->dado) {
-//     node->right = remove(node->right, x);
-//     return node;
-//   }
-//   else { 
-//     /*
-//      * Fazer o três casos:
-//       * CASO 1: o nó é uma folha (sem filhos)
-//       * CASO 2: o nó tem um único filho
-//       * CASO 3: o nó tem dois filhos
-//      * */
-//   }
-//
-// }
+treeNode* removeNode(treeNode *node, int x){
+  if (node == NULL) return NULL;
+
+  if (x < node->dado){
+    node->left = removeNode(node->left, x);
+  }
+  else if (x > node->dado) {
+    node->right = removeNode(node->right, x);
+  }
+  else { 
+    if (node->left == NULL){
+      treeNode *temp = node->right;
+      free(node);
+      return temp;
+    }
+    else if (node->right == NULL){
+      treeNode *temp = node->left;
+      free(node);
+      return temp;
+    }
+
+    treeNode *temp = _maiorEsquerda(&(node->left));
+    node->dado = temp->dado;
+    node->left = removeNode(node->left, temp->dado);
+  }
+
+  return node;
+}
+
+
 treeNode * min(treeNode * node){
   if (node == NULL) return NULL;
 
@@ -199,13 +217,13 @@ void printBreadthFirst(treeNode * node){
 int main(){
   treeNode * raiz;
   raiz = NULL;
-  raiz = insert(raiz, 50);
-  raiz = insert(raiz, 30);
-  raiz = insert(raiz, 70);
-  raiz = insert(raiz, 20);
-  raiz = insert(raiz, 40);
-  raiz = insert(raiz, 60);
-  raiz = insert(raiz, 80);
+  raiz = insertNode(raiz, 50);
+  raiz = insertNode(raiz, 30);
+  raiz = insertNode(raiz, 70);
+  raiz = insertNode(raiz, 20);
+  raiz = insertNode(raiz, 40);
+  raiz = insertNode(raiz, 60);
+  raiz = insertNode(raiz, 80);
 
   printBreadthFirst(raiz);
   printf("\n");
@@ -224,6 +242,15 @@ int main(){
     printf("O resultado encontrado foi %d\n", resultado->dado);
   }
 
+  raiz = removeNode(raiz, 20);
+
+  printInOrder(raiz);
+  printf("\n");
+
+  raiz = removeNode(raiz, 50);
+
+  printInOrder(raiz);
+  printf("\n");
 
 
 
