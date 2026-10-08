@@ -12,6 +12,78 @@ typedef struct treeNode {
   struct treeNode *right;
 }treeNode;
 
+typedef struct {
+  treeNode **dados;
+  int tamanho;
+  int capacidade;
+  int k;
+  int encontrados;
+} vetorResultado;
+
+int comparaNodes(const void *a, const void *b) {
+    treeNode *nodeA = *(treeNode **)a;
+    treeNode *nodeB = *(treeNode **)b;
+
+    if (nodeA->frequencia != nodeB->frequencia) {
+        return nodeB->frequencia - nodeA->frequencia;
+    }
+    return strcmp(nodeA->palavra, nodeB->palavra);
+}
+
+static int pior(treeNode *a, treeNode *b){
+  return comparaNodes(&a, &b) > 0;
+}
+
+static void trocar(treeNode **a, treeNode **b){
+  treeNode *t = *a;
+  *a = *b;
+  *b = t;
+}
+
+static void subir(vetorResultado *h, int i){
+  while (i > 0){
+    int pai = (i - 1) /2;
+    if (pior(h->dados[i], h->dados[pai])){
+      trocar(&h->dados[i], &h->dados[pai]);
+      i = pai;
+    }
+    else break;
+  }
+}
+
+static void descer(vetorResultado *h, int i){
+  while (1){
+    int left = 2*i +1;
+    int right = 2*i + 2;
+    int maisPior = i;
+
+    if (left < h->tamanho && pior(h->dados[left], h->dados[maisPior])) maisPior = left;
+    if (right < h->tamanho && pior(h->dados[right], h->dados[maisPior])) maisPior = right;
+ 
+    if (maisPior == i) break;
+ 
+    trocar(&h->dados[i], &h->dados[maisPior]);
+    i = maisPior;
+  }
+}
+
+
+static void insereVetor(vetorResultado *h, treeNode *node){
+  h->encontrados++;
+ 
+  if (h->k <= 0) return;
+ 
+  if (h->tamanho < h->k){
+    h->dados[h->tamanho] = node;
+    subir(h, h->tamanho);
+    h->tamanho++;
+  }
+  else if (pior(h->dados[0], node)){
+    h->dados[0] = node;
+    descer(h, 0);
+  }
+}
+
 static treeNode * _maiorEsquerda(treeNode ** node){
   treeNode *aux = *node;
   while (aux->right != NULL){
@@ -20,7 +92,6 @@ static treeNode * _maiorEsquerda(treeNode ** node){
 
   return aux;
 }
-
 
 treeNode* createTreeNode(int frequencia, const char * palavra){
   treeNode* Node = (treeNode*) malloc(sizeof(treeNode));
@@ -59,16 +130,16 @@ treeNode* insertNode(treeNode *node, int frequencia, char * palavra){
     treeNode * newNode = createTreeNode(frequencia, palavra);
     return newNode;
   }
+  int c = strcmp(palavra, node->palavra);
 
-  if (strcmp(palavra, node->palavra) < 0){
+  if (c < 0){
     node->left = insertNode(node->left, frequencia, palavra);
   }
-  else if (strcmp(palavra, node->palavra) > 0) {
+  else if (c > 0) {
     node->right = insertNode(node->right, frequencia, palavra);
   }
   else{
     node->frequencia = frequencia;
-    return node;
   }
 
   return node;
@@ -77,10 +148,12 @@ treeNode* insertNode(treeNode *node, int frequencia, char * palavra){
 treeNode* removeNode(treeNode *node, char * palavra){
   if (node == NULL) return NULL;
 
-  if (strcmp(palavra, node->palavra) < 0){
+  int c = strcmp(palavra, node->palavra);
+
+  if (c < 0){
     node->left = removeNode(node->left, palavra);
   }
-  else if (strcmp(palavra, node->palavra) > 0) {
+  else if (c > 0) {
     node->right = removeNode(node->right, palavra);
   }
   else { 
@@ -116,44 +189,53 @@ treeNode * searchInTree(treeNode * node, const char * palavra){
   }
 }
 
-int countTree(treeNode * node, const char * prefixo){
-  if (node == NULL) return 0;
-
-  int match = 0;
-  if (strncmp(prefixo, node->palavra, strlen(prefixo)) == 0){
-    match = 1;
-  }
-
-  return match + countTree(node->left, prefixo) + countTree(node->right, prefixo);
-}
-
-void searchInTreeWithPrefix(treeNode * node, const char * prefixo, treeNode ** vetorBusca, int *indice){
+void searchInTreeWithPrefix(treeNode * node, const char * prefixo, int lenPrefixo, vetorResultado * vetorBusca){
   if (node == NULL) return;
 
-  int c = strncmp(prefixo, node->palavra, strlen(prefixo));
+  int c = strncmp(prefixo, node->palavra, lenPrefixo);
  
   if (c < 0){
-    searchInTreeWithPrefix(node->left, prefixo, vetorBusca, indice);
+    searchInTreeWithPrefix(node->left, prefixo, lenPrefixo, vetorBusca);
   } 
   else if (c > 0){
-    searchInTreeWithPrefix(node->right, prefixo, vetorBusca, indice);
+    searchInTreeWithPrefix(node->right, prefixo, lenPrefixo, vetorBusca);
   } 
   else{
-    vetorBusca[*indice] = node;
-    (*indice)++;
+    searchInTreeWithPrefix(node->left, prefixo, lenPrefixo, vetorBusca);
+    insereVetor(vetorBusca, node);
+    searchInTreeWithPrefix(node->right, prefixo, lenPrefixo, vetorBusca);
   }
 }
 
 void autocomplete(treeNode * node, const int k, char * prefixo){
-  int m = countTree(node, prefixo);
+  vetorResultado vetor;
+  vetor.k = k;
+  vetor.tamanho = 0;
+  vetor.encontrados = 0;
+  vetor.dados = (treeNode **) malloc((k > 0 ? k : 1)*sizeof(treeNode *));
 
-  treeNode ** vetorBusca = (treeNode **) malloc(m*sizeof(treeNode*));
-
-  searchInTreeWithPrefix(node, prefixo, vetorBusca, 0);
-
-  for (int i = 0; i < m;i++){
-    printf("%s", vetorBusca[i]->palavra);
+  if (vetor.dados == NULL){
+    return;
   }
+
+  int lenPrefixo = strlen(prefixo);
+
+  searchInTreeWithPrefix(node, prefixo, lenPrefixo, &vetor);;
+  
+  if (vetor.encontrados == 0){
+    printf("nothing for %s.\n", prefixo);
+    free(vetor.dados);
+    return;
+  }
+
+  qsort(vetor.dados, vetor.tamanho, sizeof(treeNode*), comparaNodes);
+
+  for (int i = 0; i < vetor.tamanho;i++){
+    printf("(%s,%d) ", vetor.dados[i]->palavra, vetor.dados[i]->frequencia);
+  }
+  printf("\n");
+
+  free(vetor.dados);
 
 }
 
