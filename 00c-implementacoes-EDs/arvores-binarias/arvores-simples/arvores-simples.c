@@ -90,9 +90,6 @@ int searchInTree(treeNode * node, int x){
 
   int achouDireita = searchInTree(node->right, x);
   if (achouDireita) return 1;
-
-  return achouEsquerda || achouDireita;
-
 }
 
 void printBreadthFirst(treeNode * node){
@@ -170,6 +167,10 @@ int main(){
   printf("\n");
   printf("-----\n");
 
+  printf("----- IMPRIMINDO EM LEVEL-ORDER -----\n");
+  printBreadthFirst(raiz);
+  printf("\n");
+  printf("-----\n");
 
   int contagem = countTree(raiz);
   printf("A árvore possui %d nós\n", contagem);
@@ -184,11 +185,6 @@ int main(){
   else {
     printf("O elemento x=%d NÃO está dentro da árvore\n", x);
   }
-
-  printf("----- IMPRIMINDO EM LEVEL-ORDER -----\n");
-  printBreadthFirst(raiz);
-  printf("\n");
-  printf("-----\n");
 
   freeTree(raiz);
   return 0;
