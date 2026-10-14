@@ -220,7 +220,7 @@ void autocomplete(treeNode * node, const int k, char * prefixo){
 
   int lenPrefixo = strlen(prefixo);
 
-  searchInTreeWithPrefix(node, prefixo, lenPrefixo, &vetor);;
+  searchInTreeWithPrefix(node, prefixo, lenPrefixo, &vetor);
   
   if (vetor.encontrados == 0){
     printf("nothing for %s.\n", prefixo);
