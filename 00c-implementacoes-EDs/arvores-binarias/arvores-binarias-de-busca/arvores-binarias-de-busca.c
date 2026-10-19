@@ -40,28 +40,39 @@ treeNode* insert(treeNode *node, int x){
   return node;
 }
 
-// IMPLEMENTAR FUNÇÃO DE REMOÇÃO
-// treeNode* remove(treeNode *node, int x){
-//   if (node == NULL) return NULL;
-//
-//   if (x < node->dado){
-//     node->left = remove(node->left, x);
-//     return node;
-//   }
-//   else if (x > node->dado) {
-//     node->right = remove(node->right, x);
-//     return node;
-//   }
-//   else { 
-//     /*
-//      * Fazer o três casos:
-//       * CASO 1: o nó é uma folha (sem filhos)
-//       * CASO 2: o nó tem um único filho
-//       * CASO 3: o nó tem dois filhos
-//      * */
-//   }
-//
-// }
+treeNode* removeNode(treeNode *node, char * palavra){
+  if (node == NULL) return NULL;
+
+  int c = strcmp(palavra, node->palavra);
+
+  if (c < 0){
+    node->left = removeNode(node->left, palavra);
+  }
+  else if (c > 0) {
+    node->right = removeNode(node->right, palavra);
+  }
+  else { 
+    if (node->left == NULL){
+      treeNode *temp = node->right;
+      free(node);
+      return temp;
+    }
+    else if (node->right == NULL){
+      treeNode *temp = node->left;
+      free(node);
+      return temp;
+    }
+
+    treeNode *temp = _maiorEsquerda(&(node->left));
+
+    node->frequencia = temp->frequencia;
+    strcpy(node->palavra, temp->palavra);
+    node->left = removeNode(node->left, temp->palavra);
+  }
+
+  return node;
+}
+
 treeNode * min(treeNode * node){
   if (node == NULL) return NULL;
 

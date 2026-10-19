@@ -7,6 +7,7 @@ typedef struct treeNode {
   int identificador;
   char visibilidade[TAMANHO_MAXIMO];
   char estado[TAMANHO_MAXIMO];
+
   struct treeNode *left;
   struct treeNode *right;
 }treeNode;
