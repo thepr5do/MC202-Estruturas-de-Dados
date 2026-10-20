@@ -175,6 +175,25 @@ void listDocuments(treeNode * node){
   }
 }
 
+void countDocumentsByState(treeNode * node, int * atualizado, int *desatualizado, int * obsoleto){
+  if (node != NULL){
+    countDocumentsByState(node->left, atualizado, desatualizado, obsoleto);
+    if (strcmp(node->estado, "atualizado") == 0){
+      (*atualizado)++;
+    }
+    else if (strcmp(node->estado, "desatualizado") == 0){
+      (*desatualizado)++;
+
+    }
+    else if (strcmp(node->estado, "obsoleto") == 0){
+      (*obsoleto)++;
+    }
+    countDocumentsByState(node->right, atualizado, desatualizado, obsoleto);
+  }
+
+
+}
+
 
 int main(){
   char comando;
@@ -186,22 +205,23 @@ int main(){
   raiz = NULL;
 
   while (scanf(" %c", &comando) == 1){
-    if (comando == 'i'){
+    if (comando == 'i'){ // insere novo documento
       scanf("%ld %s %s", &id, visibilidade, estado);
 
       raiz = insert(raiz, id, visibilidade, estado);
     }
     
-    else if (comando == 'a'){
+    else if (comando == 'a'){ // atualiza documento
       scanf("%ld %s %s", &id, visibilidade, estado);
 
       treeNode * resultadoBusca = searchDocument(raiz, id);
 
       if (resultadoBusca != NULL){
-
+        strcpy(resultadoBusca->visibilidade, visibilidade);
+        strcpy(resultadoBusca->estado, estado);
       }
     }
-    else if (comando == 'b'){
+    else if (comando == 'b'){ // busca por documento
       scanf("%ld", &id);
 
       treeNode * resultadoBusca = searchDocument(raiz, id);
@@ -217,7 +237,7 @@ int main(){
         printf("%ld nao existe\n", id);
       }
     }
-    else if (comando == 'l'){
+    else if (comando == 'l'){ // lista todos os documento (in-order)
       if (raiz != NULL){
         printf("documentos: ");
         listDocuments(raiz);
@@ -228,12 +248,28 @@ int main(){
       }
     }
     else if (comando == 't'){
+      int *atualizado = (int *)malloc(sizeof(int));
+      int *desatualizado = (int *)malloc(sizeof(int));
+      int *obsoleto = (int *)malloc(sizeof(int));
 
+      *atualizado = 0;
+      *desatualizado = 0;
+      *obsoleto = 0;
+
+      countDocumentsByState(raiz, atualizado, desatualizado, obsoleto);
+
+      printf("atualizado: %d, desatualizado: %d, obsoleto: %d", 
+          *atualizado, *desatualizado, *obsoleto);
+
+      printf("\n");
+
+      free(atualizado);
+      free(desatualizado);
+      free(obsoleto);
     }
-    else if (comando == 'f'){
+    else if (comando == 'f'){ // finaliza programa
       freeTree(raiz);
       return 0;
     }
   }
-  return 0;
 }
