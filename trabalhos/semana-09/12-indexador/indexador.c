@@ -6,14 +6,40 @@
 
 typedef struct treeNode {
   long identificador;
-  char visibilidade[TAMANHO_MAXIMO];
-  char estado[TAMANHO_MAXIMO];
+  unsigned char visibilidade; // 0: restrito, 1: interno, 2: público, 3: bloqueado
+  unsigned char estado; // 0: atualizado, 1: desatualizado, 2: obsoleto
 
   struct treeNode *left;
   struct treeNode *right;
 
   int nodeHeight;
 }treeNode;
+
+const char * nomeVisibilidade(unsigned char visibilidade){
+  if (visibilidade == 0) return "restrito";
+  else if (visibilidade == 1) return "interno";
+  else if (visibilidade == 2) return "publico";
+  else return "bloqueado";
+}
+
+const char * nomeEstado(unsigned char estado){
+  if (estado == 0) return "atualizado";
+  else if (estado == 1) return "desatualizado";
+  else return "obsoleto";
+}
+
+int codigoVisibilidade(const char *visibilidade){
+  if (strcmp(visibilidade, "restrito") == 0) return 0;
+  else if (strcmp(visibilidade, "interno") == 0) return 1;
+  else if (strcmp(visibilidade, "publico") == 0) return 2;
+  return 3; // bloqueado
+}
+
+int codigoEstado(const char *estado){
+  if (strcmp(estado, "atualizado") == 0) return 0;
+  if (strcmp(estado, "desatualizado") == 0) return 1;
+  return 2; // bloqueado
+}
 
 static int _max(int a, int b){
   return (a > b) ? a : b;
@@ -28,7 +54,7 @@ void freeTree(treeNode * node){
 }
 
 
-treeNode* createTreeNode(long identificador, char *visibilidade, char *estado){
+treeNode* createTreeNode(long identificador, unsigned char visibilidade, unsigned char estado){
   // Convenção adotada: para um nó nulo (NULL), sua altura será 0;
   // Para uma folha, sua altura será 1;
  
@@ -41,8 +67,8 @@ treeNode* createTreeNode(long identificador, char *visibilidade, char *estado){
   node->left = NULL;
   node->right = NULL;
   node->identificador = identificador;
-  strcpy(node->visibilidade, visibilidade);
-  strcpy(node->estado, estado);
+  node->visibilidade = visibilidade;
+  node->estado = estado;
 
   node->nodeHeight = 1; 
 
@@ -135,18 +161,20 @@ treeNode * balanceTree(treeNode * node){
   return node;
 }
 
-treeNode* insert(treeNode *node, long novoIdentificador, char *novaVisibilidade, char *novoEstado){
+treeNode* insert(treeNode *node, long novoIdentificador, char novaVisibilidade, char novoEstado, int *inserido){
   if (node == NULL){
     treeNode * newNode = createTreeNode(novoIdentificador, novaVisibilidade, novoEstado);
+    if (newNode != NULL) *inserido = 1;
     return newNode;
   }
   else {
     if (novoIdentificador < node->identificador){
-      node->left = insert(node->left, novoIdentificador, novaVisibilidade, novoEstado);
+      node->left = insert(node->left, novoIdentificador, novaVisibilidade, novoEstado, inserido);
     }
     else if (novoIdentificador > node->identificador) {
-      node->right = insert(node->right, novoIdentificador, novaVisibilidade, novoEstado);
+      node->right = insert(node->right, novoIdentificador, novaVisibilidade, novoEstado, inserido);
     }
+    else return node;
   }
 
   updateTreeHeight(node);
@@ -167,80 +195,111 @@ treeNode * searchDocument(treeNode * node, const long id){
   }
 }
 
-void listDocuments(treeNode * node){
-  if (node != NULL){
-    listDocuments(node->left);
-    printf("%ld ", node->identificador);
-    listDocuments(node->right);
+int countDigits(long id){
+  int digits = 1;
+  if (id < 0){
+    digits++;
+    id = -id;
   }
+  while (id >= 10){
+    id /= 10;
+    digits++;
+  }
+
+  return digits;
+  
 }
 
-void countDocumentsByState(treeNode * node, int * atualizado, int *desatualizado, int * obsoleto){
-  if (node != NULL){
-    countDocumentsByState(node->left, atualizado, desatualizado, obsoleto);
-    if (strcmp(node->estado, "atualizado") == 0){
-      (*atualizado)++;
-    }
-    else if (strcmp(node->estado, "desatualizado") == 0){
-      (*desatualizado)++;
+char * listDocuments(treeNode * node, char * p){
+  if (node == NULL) return p;
 
-    }
-    else if (strcmp(node->estado, "obsoleto") == 0){
-      (*obsoleto)++;
-    }
-    countDocumentsByState(node->right, atualizado, desatualizado, obsoleto);
-  }
-
-
+  p = listDocuments(node->left, p);
+  p += sprintf(p, "%ld ", node->identificador);
+  return listDocuments(node->right, p);
 }
 
 
 int main(){
   char comando;
   long id;
-  char visibilidade[TAMANHO_MAXIMO];
-  char estado[TAMANHO_MAXIMO];
+  char visibilidade[TAMANHO_MAXIMO]; 
+  char estado[TAMANHO_MAXIMO]; 
 
   treeNode * raiz;
   raiz = NULL;
 
+  // contagem[0] = atualizado, contagem[1] = desatualizado, contagem[2] = obsoleto
+  int contagem[3] = {0, 0, 0};
+
+  char *cache = NULL;
+  size_t tamanhoCache = 0;
+  size_t totalCaracteres = 0;
+  int cacheDesatualizado = 1;
+
+
   while (scanf(" %c", &comando) == 1){
     if (comando == 'i'){ // insere novo documento
-      scanf("%ld %s %s", &id, visibilidade, estado);
+      scanf("%ld %14s %14s", &id, visibilidade, estado);
 
-      raiz = insert(raiz, id, visibilidade, estado);
+      int v = codigoVisibilidade(visibilidade);
+      int e = codigoEstado(estado);
+      int inseriu = 0;
+
+      raiz = insert(raiz, id, v, e, &inseriu);
+
+      if (inseriu){
+        contagem[e]++;
+        totalCaracteres += countDigits(id) + 1;
+        cacheDesatualizado = 1;
+      }
+
     }
     
     else if (comando == 'a'){ // atualiza documento
-      scanf("%ld %s %s", &id, visibilidade, estado);
+      scanf("%ld %14s %14s", &id, visibilidade, estado);
 
       treeNode * resultadoBusca = searchDocument(raiz, id);
 
       if (resultadoBusca != NULL){
-        strcpy(resultadoBusca->visibilidade, visibilidade);
-        strcpy(resultadoBusca->estado, estado);
+        int e = codigoEstado(estado);
+
+        contagem[resultadoBusca->estado]--;
+        contagem[e]++;
+
+        resultadoBusca->visibilidade = codigoVisibilidade(visibilidade);
+        resultadoBusca->estado = e;
       }
     }
+    
     else if (comando == 'b'){ // busca por documento
       scanf("%ld", &id);
 
       treeNode * resultadoBusca = searchDocument(raiz, id);
-
       if (resultadoBusca != NULL){
+
         printf("%ld, %s, %s\n", 
-            resultadoBusca->identificador, 
-            resultadoBusca->visibilidade, 
-            resultadoBusca->estado);
+            resultadoBusca->identificador,
+            nomeVisibilidade(resultadoBusca->visibilidade),
+            nomeEstado(resultadoBusca->estado));
 
       }
       else {
         printf("%ld nao existe\n", id);
       }
     }
-    else if (comando == 'l'){ // lista todos os documento (in-order)
+    else if (comando == 'l'){ // lista todos os documentos (in-order)
       if (raiz != NULL){
+        if (cacheDesatualizado){
+          free(cache);
+          cache = (char*) malloc(totalCaracteres + 1);
+ 
+          char *fim = listDocuments(raiz, cache);
+          tamanhoCache = fim - cache;
+          cacheDesatualizado = 0;
+        }
+ 
         printf("documentos: ");
-        listDocuments(raiz);
+        fwrite(cache, 1, tamanhoCache, stdout);
         printf("\n");
       }
       else {
@@ -248,26 +307,13 @@ int main(){
       }
     }
     else if (comando == 't'){
-      int *atualizado = (int *)malloc(sizeof(int));
-      int *desatualizado = (int *)malloc(sizeof(int));
-      int *obsoleto = (int *)malloc(sizeof(int));
-
-      *atualizado = 0;
-      *desatualizado = 0;
-      *obsoleto = 0;
-
-      countDocumentsByState(raiz, atualizado, desatualizado, obsoleto);
-
       printf("atualizado: %d, desatualizado: %d, obsoleto: %d", 
-          *atualizado, *desatualizado, *obsoleto);
+          contagem[0], contagem[1], contagem[2]);
 
       printf("\n");
-
-      free(atualizado);
-      free(desatualizado);
-      free(obsoleto);
     }
     else if (comando == 'f'){ // finaliza programa
+      free(cache);
       freeTree(raiz);
       return 0;
     }

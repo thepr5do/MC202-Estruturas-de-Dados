@@ -10,12 +10,12 @@ Tópicos a serem estudados (preferencialmente nesta ordem):
 - [x] Algoritmos de ordenação em listas ligadas (Selection Sort, Insertion Sort e Bubble Sort)
 - [x] Intercalação de listas ligadas (merge) e aplicações (Merge Sort) => **trabalho 08-conjuntos**
 - [x] Pilhas, filas e aplicações => **17/09/2026**
-- [ ] Fila de prioridade (heap) e Heapsort
-- [ ] Árvores binárias: representação e percurso (recursivo e não recursivo) => **22/09/2026** e **24/09/2026** 
-- [ ] Árvores de busca (busca, inserção e remoção)
-- [ ] Árvores binárias de busca balanceadas (AVL, Rubro-Negra ou Auto-Ajustáveis)
-- [ ] Árvores gerais: definição, representação por listas ligadas e percursos
-- [ ] Árvores B e generalizações
+- [x] Fila de prioridade (heap) e Heapsort
+- [x] Árvores binárias: representação e percurso (recursivo e não recursivo) => **22/09/2026** e **24/09/2026** 
+- [x] Árvores de busca (busca, inserção e remoção)
+- [x] Árvores binárias de busca balanceadas (AVL, Rubro-Negra ou Auto-Ajustáveis)
+- [x] Árvores gerais: definição, representação por listas ligadas e percursos
+- [ ] Árvores B e generalizações => **22/10/2026**
 - [ ] Introdução ao espalhamento (hashing): conceito, implementação com listas ligadas
 - [ ] Grafos: conceitos básicos, representação por matrizes e listas ligadas
 - [ ] Percurso de grafos em largura e profundidade

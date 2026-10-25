@@ -12,24 +12,6 @@ static int _max(int a, int b){
   return (a > b) ? a : b;
 }
 
-
-treeNode * min(treeNode * node){
-  if (node == NULL) return NULL;
-
-  while (node->left != NULL) node = node->left;
-
-  return node;
-}
-
-treeNode * max(treeNode *node){
-  if (node == NULL) return NULL;
-
-  while (node->right != NULL) node = node->right;
-
-  return node;
-}
-
-
 treeNode* createTreeNode(int x){
   // Convenção adotada: para um nó nulo (NULL), sua altura será 0;
   // Para uma folha, sua altura será 1;
