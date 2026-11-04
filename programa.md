@@ -15,8 +15,8 @@ Tópicos a serem estudados (preferencialmente nesta ordem):
 - [x] Árvores de busca (busca, inserção e remoção)
 - [x] Árvores binárias de busca balanceadas (AVL, Rubro-Negra ou Auto-Ajustáveis)
 - [x] Árvores gerais: definição, representação por listas ligadas e percursos
-- [ ] Árvores B e generalizações => **22/10/2026**
-- [ ] Introdução ao espalhamento (hashing): conceito, implementação com listas ligadas
+- [x] Árvores B e generalizações => **22/10/2026**
+- [ ] Introdução ao espalhamento (hashing): conceito, implementação com listas ligadas => **27/10/2026**
 - [ ] Grafos: conceitos básicos, representação por matrizes e listas ligadas
 - [ ] Percurso de grafos em largura e profundidade
 
