@@ -117,14 +117,12 @@ void insert(BTree *arvore, long k, long ini, long fim) {
     }
 }
 
-void printInOrderRec(node *x, int *primeiro) {
+void printInOrderRec(node *x) {
   for (int i = 0; i < x->n; i++) {
-    if (!x->folha) printInOrderRec(x->filhos[i], primeiro);
-    if (!*primeiro) printf(" ");
-    *primeiro = 0;
-    printf("%ld", x->chaves[i]);
+    if (!x->folha) printInOrderRec(x->filhos[i]);
+    printf("%ld ", x->chaves[i]);
   }
-  if (!x->folha) printInOrderRec(x->filhos[x->n], primeiro);
+  if (!x->folha) printInOrderRec(x->filhos[x->n]);
 }
 
 void printInOrder(node * raiz){
@@ -132,8 +130,7 @@ void printInOrder(node * raiz){
     printf("A arvore esta vazia.\n");
     return;
   }
-  int primeiro = 1;
-  printInOrderRec(raiz, &primeiro);
+  printInOrderRec(raiz);
   printf("\n");
 }
 
@@ -146,25 +143,22 @@ int height(node * x){
   return h;
 }
 
-void printInLevel(node *x, int nivel, int *primeiro){
+void printInLevel(node *x, int nivel){
   if (x == NULL) return;
 
   if (nivel == 0){
-    if (!*primeiro) printf(" ");
-    *primeiro = 0;
-
     printf("[");
     for (int i = 0; i < x->n; i++){
       if (i > 0) printf(",");
       printf("%ld", x->chaves[i]);
     }
-    printf("]");
+    printf("] ");
     return;
   }
 
   if (x->folha) return;
   for (int i = 0; i <= x->n; i++){
-    printInLevel(x->filhos[i], nivel - 1, primeiro);
+    printInLevel(x->filhos[i], nivel - 1);
   }
 }
 
@@ -177,9 +171,8 @@ void printInLevels(node * raiz){
   } 
   int h = height(raiz);
   for (int l = 0; l <= h; l++){
-    int primeiro = 1;
     printf("nivel %d: ", l);
-    printInLevel(raiz, l, &primeiro);
+    printInLevel(raiz, l);
     printf("\n");
   }
 }
